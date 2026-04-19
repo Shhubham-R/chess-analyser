@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess PGN Analyser</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <h1>Chess PGN Analyser</h1>
+        <p class="subtitle">Reliable PGN viewer with built-in board rendering, logs, and progress feedback.</p>
+      </div>
+      <div class="status-pill" id="status-pill">Idle</div>
+    </header>
+
+    <main class="layout">
+      <section class="board-panel panel">
+        <div class="players-card">
+          <div class="player-row" id="white-player-card">
+            <div>
+              <div class="player-label">White</div>
+              <div class="player-name" id="white-player-name">White</div>
+            </div>
+            <div class="player-score" id="white-accuracy">—</div>
+          </div>
+          <div class="player-row" id="black-player-card">
+            <div>
+              <div class="player-label">Black</div>
+              <div class="player-name" id="black-player-name">Black</div>
+            </div>
+            <div class="player-score" id="black-accuracy">—</div>
+          </div>
+        </div>
+
+        <div class="board-frame">
+          <div class="eval-bar" id="eval-bar"><div class="eval-fill" id="eval-fill"></div></div>
+          <div class="board-wrap" id="board"></div>
+          <div class="board-overlay hidden" id="board-overlay">
+            <div class="overlay-card">
+              <div class="loader"></div>
+              <div class="overlay-text" id="overlay-text">Loading…</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="board-footer">
+          <button id="prev-btn" class="nav-btn">Prev</button>
+          <div class="move-indicator" id="move-indicator">Move 0 / 0</div>
+          <button id="next-btn" class="nav-btn">Next</button>
+        </div>
+      </section>
+
+      <section class="side-panel panel">
+        <div class="info-card">
+          <div class="info-row">
+            <span>Turn</span>
+            <strong id="turn-indicator">White to move</strong>
+          </div>
+          <div class="info-row">
+            <span>Analysis time</span>
+            <strong id="analysis-time">—</strong>
+          </div>
+          <div class="info-row">
+            <span>Moves parsed</span>
+            <strong id="moves-parsed">0</strong>
+          </div>
+        </div>
+
+        <div class="moves-card">
+          <div class="section-title">Moves</div>
+          <div class="moves-grid" id="move-list">
+            <div class="empty-state">Paste a PGN and click Analyse.</div>
+          </div>
+        </div>
+
+        <div class="composer-card">
+          <label class="section-title" for="pgn-input">PGN</label>
+          <div class="depth-row">
+            <label for="depth-select">Analysis depth</label>
+            <select id="depth-select">
+              <option value="10">Fast (depth 10) ~30s</option>
+              <option value="13" selected>Normal (depth 13) ~2min</option>
+              <option value="16">Deep (depth 16) ~8min</option>
+            </select>
+          </div>
+          <textarea id="pgn-input" class="pgn-input" spellcheck="false"></textarea>
+          <div class="composer-actions">
+            <button id="analyse-btn" class="primary-btn">Analyse PGN</button>
+            <button id="reset-btn" class="secondary-btn">Reset</button>
+          </div>
+        </div>
+
+        <div class="message-card success hidden" id="success-box"></div>
+        <div class="message-card error hidden" id="error-box"></div>
+
+        <div class="debug-card panel-like">
+          <div class="debug-header">
+            <span>Runtime log</span>
+            <button id="clear-log-btn" class="secondary-btn small-btn">Clear log</button>
+          </div>
+          <div class="progress-track">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+          <div class="debug-log" id="debug-log"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+  <script src="engine/stockfish.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
